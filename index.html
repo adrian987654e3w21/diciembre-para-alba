@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#76182a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Un diciembre para Alba 🤎</title>
+  <style>
+    :root{font-family:Georgia, 'Times New Roman',serif;color:#4a1824;background:#f9f1eb;font-size:16px}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#fff8ee 0,#f9f1eb 50%,#f4e7e4 100%)}
+    .snow{position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#fff 1.5px,transparent 2px);background-size:54px 54px}
+    header{text-align:center;padding:3rem 1rem 1.4rem;position:relative}header .eyebrow{font:700 .85rem/1.4 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9d6e45}h1{font-size:clamp(2.5rem,7vw,4.8rem);font-weight:500;line-height:1.02;margin:.4rem 0;color:#771b30}header p{font-size:1.15rem;line-height:1.5;max-width:34rem;margin:.9rem auto;color:#6b4750}.heart{font-size:2rem;color:#a02141}
+    main{max-width:1050px;margin:auto;padding:0 1.1rem 4rem;position:relative}.status{text-align:center;font:600 .95rem/1.5 system-ui,sans-serif;color:#784d57;margin:1rem 0 2rem}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}.door{position:relative;aspect-ratio:1/1.04;border:2px solid #c99f74;border-radius:16px;background:linear-gradient(145deg,#8e243e,#69172e);color:#fff7e9;box-shadow:0 7px 0 #d9c1b1,0 13px 20px #60343a2a;cursor:pointer;transition:transform .18s,box-shadow .18s;font:400 clamp(2rem,4vw,3rem)/1 Georgia,serif}.door:hover:not(:disabled){transform:translateY(-5px);box-shadow:0 12px 0 #d9c1b1,0 18px 22px #60343a2a}.door:focus-visible,.close:focus-visible{outline:4px solid #e9a437;outline-offset:4px}.door:before{content:"✦";position:absolute;top:12px;left:14px;color:#e8c28d;font-size:1rem}.door:after{content:"";position:absolute;inset:8px;border:1px solid #e5bc8999;border-radius:10px;pointer-events:none}.door.opened{background:linear-gradient(145deg,#d9b584,#b98a56);color:#4a1824}.door.locked{background:linear-gradient(145deg,#9b737b,#76535e);cursor:not-allowed;box-shadow:0 7px 0 #d9c1b1;opacity:.77}.door small{display:block;margin-top:.5rem;font:600 .76rem/1.2 system-ui,sans-serif;letter-spacing:.07em}.door.special{background:linear-gradient(145deg,#c99648,#a46629);color:#4a1824}.door.special.locked{background:linear-gradient(145deg,#ad9981,#8b786a)}.door.special.opened{background:linear-gradient(145deg,#f0cf85,#d6a84f)}
+    .note{text-align:center;color:#805f67;font:.88rem/1.5 system-ui,sans-serif;margin:2.5rem auto 0;max-width:36rem}
+    dialog{border:0;border-radius:24px;padding:0;width:min(90vw,610px);max-height:90vh;box-shadow:0 25px 90px #38131f75;background:#fffaf4;color:#511b2c}dialog::backdrop{background:#281018b9;backdrop-filter:blur(4px)}.card{padding:2.1rem clamp(1.5rem,5vw,3.2rem);text-align:center}.card .date{font:700 .83rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:#a47848}.card h2{font-size:clamp(2.3rem,5vw,3.5rem);font-weight:500;margin:.4rem 0 1.4rem;color:#8d2940}.message{font-size:clamp(1.18rem,2.4vw,1.4rem);line-height:1.65;white-space:pre-line}.close{border:0;border-radius:100px;background:#8e243e;color:white;font:700 1rem system-ui,sans-serif;padding:.8rem 1.6rem;margin-top:1.6rem;cursor:pointer}.card .ornament{font-size:1.6rem;color:#c39655}
+    @media(max-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:.7rem}.door{border-radius:12px}.door:after{inset:6px;border-radius:7px}header{padding-top:2.3rem}}
+    @media(max-width:420px){.grid{grid-template-columns:repeat(3,1fr)}.door{font-size:2.5rem}.door small{font-size:.68rem}}
+    @media(prefers-reduced-motion:reduce){.door{transition:none}dialog::backdrop{backdrop-filter:none}}
+    /* El calendario se presenta como una caja de regalos, con cada día envuelto. */
+    body{background:#f4e8d7;color:#48202a}.snow{display:none}
+    .intro{min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem 1rem;background:radial-gradient(circle,#f8eedf,#f1e3d0)}
+    .intro[hidden],.calendar-page[hidden]{display:none}.intro-inner{display:flex;flex-direction:column;align-items:center;gap:1.1rem}.intro-kicker{font:400 .95rem system-ui,sans-serif;color:#876d62;margin:0}.gift-art{width:215px;height:174px;position:relative;margin:1.5rem 0 1.2rem;filter:drop-shadow(0 15px 13px #684a3a55)}.gift-art .box{position:absolute;inset:34px 10px 0;background:linear-gradient(120deg,#c70c2f,#990b27);border-radius:5px}.gift-art .lid{position:absolute;left:0;right:0;top:30px;height:34px;background:#ab0b29;border-radius:5px;z-index:2}.gift-art .ribbon-v{position:absolute;top:10px;bottom:0;left:47%;width:20px;background:linear-gradient(90deg,#c99336,#f4d77b,#bd842b);z-index:3}.gift-art .bow{position:absolute;top:0;width:66px;height:35px;border:3px solid #ae7b2d;background:linear-gradient(130deg,#f9dc87,#be8b39);border-radius:80% 15% 80% 20%;z-index:4}.gift-art .bow.left{left:42px;transform:rotate(18deg)}.gift-art .bow.right{right:42px;transform:scaleX(-1) rotate(18deg)}.gift-art .knot{position:absolute;top:12px;left:calc(50% - 15px);width:30px;height:24px;border-radius:50%;background:#ebc46a;border:2px solid #b88431;z-index:5}
+    .intro h1{font-size:clamp(3.4rem,8vw,5.2rem);margin:.2rem 0}.intro h1 em{font-size:.55em;color:#7e4c48;font-weight:400}.intro .from{font:1rem system-ui,sans-serif;color:#876d62;margin:0}.open-gift{border:0;border-radius:999px;background:#690d25;color:white;padding:1rem 2.2rem;font:700 1rem system-ui,sans-serif;box-shadow:0 9px 16px #4b172544;cursor:pointer;margin-top:1rem}.open-gift:focus-visible{outline:4px solid #e6b65b;outline-offset:3px}
+    .gift-art .lid,.gift-art .bow,.gift-art .knot,.gift-art .box{transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .55s}.intro.opening-gift .lid{transform:translateY(-85px) rotate(-12deg)}.intro.opening-gift .bow.left{transform:translate(-18px,-75px) rotate(-32deg);opacity:0}.intro.opening-gift .bow.right{transform:translate(18px,-75px) rotate(32deg);opacity:0}.intro.opening-gift .knot{transform:translateY(-75px);opacity:0}.intro.opening-gift .box{transform:scale(1.08);box-shadow:0 0 45px #f8d78099}.intro.opening-gift .open-gift{pointer-events:none}
+    .calendar-page{min-height:100vh}.calendar-page header{padding:2rem 1rem .6rem}.calendar-page header .eyebrow{letter-spacing:.2em;color:#bc985c}.calendar-page h1{font-size:clamp(2.6rem,5vw,4rem);margin:.2rem 0}.calendar-page h1::before{content:'Para ';font-size:.65em;font-style:italic;color:#76504d}.calendar-page h1 .heart{display:none}.calendar-page header p{font:1rem system-ui,sans-serif;margin:.45rem auto;color:#88695e}.calendar-page main{max-width:1080px;padding-bottom:3rem}.status{margin:.5rem 0 1.2rem;color:#83665b}
+    .grid{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-flow:row dense;gap:7px;padding:6px;background:#e4cda6;border-radius:15px;box-shadow:0 10px 25px #6d4a3d33}.door,.door.locked,.door.opened,.door.special,.door.special.locked,.door.special.opened{aspect-ratio:1/1;border:0;border-radius:7px;background:#a40c2d;color:#fff;box-shadow:inset 0 0 0 2px #f8e3ad,0 2px 5px #4d25304d;opacity:1;transform:none;font:700 1.35rem system-ui,sans-serif;overflow:hidden;text-align:left}.door:hover:not(:disabled){transform:translateY(-2px);box-shadow:inset 0 0 0 2px #f8e3ad,0 5px 9px #4d253077}.door:disabled{cursor:not-allowed}.door.green{background:#126153}.door.stripe{background:repeating-linear-gradient(45deg,#c40f39 0 10px,#af0c31 10px 20px)}.door.white{background:repeating-linear-gradient(90deg,#fff9f1 0 10px,#fae8de 10px 13px);color:#9e1530}.door.wide{grid-column:span 2;aspect-ratio:auto}.door:before{content:'';left:0;right:0;top:44%;height:7px;background:#e9c06c;position:absolute;z-index:1}.door:after{content:'';inset:0 auto 0 47%;width:7px;border:0;border-radius:0;background:#e9c06c;position:absolute;z-index:1}.door>span{position:absolute;bottom:9px;left:11px;z-index:3}.door>span:before{content:'✦';position:absolute;left:calc(50% + 15px);top:-46px;color:#f0ca78;font-size:1.35rem;transform:rotate(20deg)}.door small{display:none}.door.special,.door.special.locked,.door.special.opened{grid-column:6/span 3;grid-row:3/span 2;background:linear-gradient(135deg,#f3d58e,#c48a30);color:#48250e;font:italic 3.6rem Georgia,serif}.door.special:before,.door.special:after{display:none}.door.special>span{top:10px;left:16px;bottom:auto}.door.special>span:before{content:'★';font-style:normal;color:white;font-size:clamp(4.5rem,12vw,9rem);top:55px;left:50px;text-shadow:0 3px 8px #a66b2c66}.door.special>span:after{content:'LA ESTRELLA';position:absolute;top:calc(100% + 100px);left:0;font:700 .7rem system-ui,sans-serif;white-space:nowrap;letter-spacing:.1em}.door.opened:not(.special){filter:brightness(1.08)}.note{font-size:.9rem}
+    .door .spark{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;color:#fff6cc;font:2.6rem Georgia,serif;font-style:normal;pointer-events:none}.door.opening{z-index:6;animation:gift-pop .72s ease-in-out forwards;pointer-events:none}.door.opening:before{animation:ribbon-away-x .55s ease-out forwards}.door.opening:after{animation:ribbon-away-y .55s ease-out forwards}.door.opening .spark{animation:spark-burst .72s ease-out forwards}.door.opening>span{animation:number-fade .5s forwards}
+    @keyframes gift-pop{0%{transform:scale(1)}35%{transform:scale(.92) rotate(-3deg)}65%{transform:scale(1.12) rotate(2deg);box-shadow:0 0 28px #ffe99b}100%{transform:scale(1.03)}}
+    @keyframes ribbon-away-x{to{transform:translateX(110%);opacity:0}}@keyframes ribbon-away-y{to{transform:translateY(-110%);opacity:0}}@keyframes spark-burst{35%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.4)}}@keyframes number-fade{to{opacity:0}}
+    dialog{width:min(90vw,520px);border-radius:22px;background:#fffaf4}dialog::backdrop{background:#33231dbc;backdrop-filter:blur(5px)}.card{text-align:left;padding:2rem}.card .ornament{display:none}.card .date{letter-spacing:.13em;color:#9b7c6f;margin:0 0 .2rem;padding-left:58px}.card h2{font-size:1.5rem;color:#4b2830;margin:0 0 1.4rem;padding-left:58px}.card h2:before{content:'🎁';position:absolute;left:2rem;top:2.2rem;font-size:1.5rem}.message{font-size:1.25rem;line-height:1.55;margin:0}.signature{font:italic 1.05rem Georgia,serif;color:#8c5e53;text-align:right;margin:1.6rem 0 0}.coupon{background:linear-gradient(110deg,#fff3cc,#f8e5ae);border:2px dashed #c49c48;border-radius:12px;text-align:center;padding:1rem;margin:1.3rem 0 0}.coupon[hidden]{display:none}.coupon strong{font-size:1.7rem;font-weight:400}.coupon small{display:block;font:700 .7rem system-ui,sans-serif;letter-spacing:.2em;color:#ae2943}.close{position:absolute;right:1.2rem;top:1rem;width:36px;height:36px;padding:0;margin:0;background:#f5eee4;color:#5d3f41;font-size:1.4rem;font-weight:400}
+    .photo-frame{margin:1.2rem 0 0;padding:.55rem;background:#fff;border:1px solid #ead8cb;border-radius:12px;box-shadow:0 5px 18px #684b3c2c;text-align:center}.photo-frame[hidden]{display:none}.photo-frame img{display:block;width:100%;max-height:42vh;object-fit:contain;border-radius:7px;background:#f3e8dc}.photo-frame figcaption{font:italic .9rem Georgia,serif;color:#8c5e53;margin:.45rem 0 .1rem}
+    @media(max-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.door.special,.door.special.locked,.door.special.opened{grid-column:span 2;grid-row:span 2}.door.wide{grid-column:span 2}.door.special>span:before{font-size:4.5rem;top:40px;left:25px}.door.special>span:after{top:95px}.calendar-page header{padding-top:1.6rem}}
+    @media(max-width:420px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px}.door.wide{grid-column:span 1;aspect-ratio:1/1}.door.special,.door.special.locked,.door.special.opened{grid-column:span 2;grid-row:span 2}.door{font-size:1.1rem}.door>span{left:7px;bottom:6px}.door:before{height:5px}.door:after{width:5px}.door.special>span:before{font-size:3.4rem;top:25px;left:12px}.door.special>span:after{top:78px;font-size:.55rem}.card{padding:1.6rem}.card h2:before{left:1.6rem}.intro{min-height:100svh}.calendar-page main{padding:0 .7rem 2rem}}
+    @media(prefers-reduced-motion:reduce){.door.opening,.door.opening:before,.door.opening:after,.door.opening .spark,.door.opening>span{animation:none}.gift-art .lid,.gift-art .bow,.gift-art .knot,.gift-art .box{transition:none}}
+    .letter-intro{min-height:100svh;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(circle at 15% 20%,#fff8ed,#f3e4d2 64%,#e9d6c1);position:relative;overflow:hidden}.letter-intro[hidden]{display:none}.letter-intro:before,.letter-intro:after{position:absolute;color:#b8875799;pointer-events:none;font-size:1.6rem}.letter-intro:before{content:'✦  ♫  ✦';top:8%;left:9%;transform:rotate(-14deg)}.letter-intro:after{content:'✦  ♡  ✦';right:7%;bottom:9%;transform:rotate(12deg)}.letter-stage{text-align:center;width:min(100%,450px);position:relative}.letter-kicker{font:700 .75rem system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a6794f;margin:0 0 2.2rem}.envelope{width:min(82vw,340px);height:220px;border:0;background:transparent;position:relative;cursor:pointer;filter:drop-shadow(0 17px 16px #59372a44)}.envelope:focus-visible,.letter-next:focus-visible,.reply-card button:focus-visible,.reply-card textarea:focus-visible,.reply-card select:focus-visible{outline:3px solid #d89d42;outline-offset:4px}.envelope .back{position:absolute;inset:20px 0 0;background:#d6a775;border-radius:10px}.envelope .front{position:absolute;inset:20px 0 0;background:linear-gradient(140deg,#f8dfb6,#e8c593);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:10px;z-index:3}.envelope .flap{position:absolute;left:0;right:0;top:20px;height:125px;background:linear-gradient(#f7e0bc,#dbaf7f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .65s ease,z-index .65s}.envelope .seal{position:absolute;left:calc(50% - 26px);top:100px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#9c2240;color:#fff5df;z-index:5;box-shadow:0 3px 8px #67304055;transition:opacity .25s;font-size:1.5rem}.letter-intro.unsealed .flap{transform:rotateX(180deg);z-index:1}.letter-intro.unsealed .seal{opacity:0}.letter-hint{font:1rem system-ui,sans-serif;color:#7f5e57;margin:1.8rem 0 0}.letter-paper{display:none;background:#fffaf2;border:1px solid #e4c8a5;border-radius:17px;padding:2rem;box-shadow:0 18px 40px #58372a35;text-align:left;transform-origin:center bottom}.letter-intro.letter-open .envelope,.letter-intro.letter-open .letter-hint{display:none}.letter-intro.letter-open .letter-paper{display:block;animation:letter-rise .65s ease both}.letter-paper .salutation{font:italic 1.4rem Georgia,serif;color:#7c2340}.letter-paper p{font-size:1.25rem;line-height:1.6}.letter-paper .sign{text-align:right;font-style:italic;color:#8b655e}.letter-next{display:block;margin:1.6rem auto 0;border:0;border-radius:999px;background:#740f2d;color:white;font:700 1rem system-ui,sans-serif;padding:.85rem 1.5rem;cursor:pointer}.letter-paper .mini-marks{text-align:center;color:#af7856;letter-spacing:1rem}.intro[hidden]{display:none}
+    @keyframes letter-rise{from{opacity:0;transform:translateY(32px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes tile-in{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}.calendar-page.revealed .door{animation:tile-in .55s both;animation-delay:calc(var(--i)*32ms)}.calendar-page.revealed .door.opening{animation:gift-pop .72s ease-in-out forwards;animation-delay:0ms}
+    .distance-line{display:flex;align-items:center;justify-content:center;gap:.7rem;color:#8f675b;font:600 .82rem system-ui,sans-serif;margin:.8rem auto 0}.distance-line .dash{display:block;width:min(13vw,90px);height:1px;background:linear-gradient(90deg,#bf9a70,#a44a65,#bf9a70)}.personal-stamp{text-align:center;color:#a47d66;font:italic 1rem Georgia,serif;margin:.35rem 0 1.4rem}
+    .reply-card{max-width:650px;margin:2rem auto 0;padding:1.5rem clamp(1.2rem,4vw,2rem);border:1px solid #d9bea3;border-radius:18px;background:#fff9f0;box-shadow:0 8px 24px #6d4a3d20}.reply-card h2{font-size:1.8rem;font-weight:400;color:#76223b;margin:.2rem 0 .4rem}.reply-card p{font:1rem/1.5 system-ui,sans-serif;color:#715852}.reply-card label{display:block;font:700 .85rem system-ui,sans-serif;color:#754955;margin:1rem 0 .35rem}.reply-card select,.reply-card textarea{width:100%;border:1px solid #d8bfae;border-radius:10px;background:white;color:#48202a;padding:.8rem;font:1rem/1.4 system-ui,sans-serif}.reply-card textarea{min-height:105px;resize:vertical}.reply-card button{border:0;border-radius:999px;background:#78243d;color:white;font:700 .95rem system-ui,sans-serif;padding:.8rem 1.3rem;margin-top:1rem;cursor:pointer}.reply-card #replyStatus{min-height:1.4em;font-size:.85rem;color:#2c6b52}.reply-card .privacy-note{font-size:.78rem;color:#8b7369;margin:.1rem 0}
+    @media(max-width:420px){.letter-paper{padding:1.5rem}.letter-paper p{font-size:1.13rem}.distance-line{gap:.35rem;font-size:.75rem}.reply-card{margin-top:1.5rem}}
+    @media(prefers-reduced-motion:reduce){.envelope .flap{transition:none}.letter-intro.letter-open .letter-paper,.calendar-page.revealed .door{animation:none}}
+    .music-toggle{position:fixed;z-index:20;right:14px;top:14px;border:1px solid #cfae88;border-radius:999px;background:#fff9efee;color:#76223b;padding:.65rem .9rem;box-shadow:0 4px 14px #59372a25;font:700 .8rem system-ui,sans-serif;cursor:pointer}.music-toggle:focus-visible{outline:3px solid #d89d42;outline-offset:3px}.music-dialog{width:min(92vw,480px);padding:1.5rem}.music-dialog h2{margin:.2rem 2rem 1rem 0;font-size:1.6rem;font-weight:400}.music-dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#24191c}.music-dialog p{font:.9rem/1.5 system-ui,sans-serif;color:#765c58}.music-dialog a{color:#76223b;font-weight:700}.music-dialog .close{top:.8rem;right:.8rem}
+    .song-gift{margin:1rem 0 1.25rem;padding:.8rem;border:1px solid #e6d1bc;border-radius:14px;background:#fff4e8}.song-gift[hidden]{display:none}.song-gift strong{display:block;font:700 .9rem system-ui,sans-serif;color:#7b2540;margin:0 0 .6rem}.song-gift iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#24191c}.song-gift p{font:.86rem/1.4 system-ui,sans-serif;color:#745b55;margin:.6rem 0}.song-gift a{display:inline-block;margin-top:.2rem;border-radius:999px;background:#76223b;color:#fff;padding:.65rem .9rem;font:700 .83rem system-ui,sans-serif;text-decoration:none}
+  </style>
+</head>
+<body>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Escuchar Aitana">♫ Aitana</button>
+  <dialog class="music-dialog" id="musicDialog" aria-labelledby="musicTitle"><button class="close" id="closeMusic" aria-label="Cerrar música">×</button><h2 id="musicTitle">Una canción para ti 🎵</h2><iframe id="musicFrame" title="Aitana - Vas A Quedarte" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><p>«Vas A Quedarte», de Aitana. Si el vídeo no se reproduce aquí, <a href="https://www.youtube.com/watch?v=e8vI0pYLcYU" target="_blank" rel="noopener noreferrer">ábrelo en YouTube</a>.</p></dialog>
+  <div class="snow" aria-hidden="true"></div>
+  <section class="letter-intro" id="letterIntro" aria-label="Carta para Alba">
+    <div class="letter-stage">
+      <p class="letter-kicker">Una carta solo para ti</p>
+      <button class="envelope" id="openLetter" aria-label="Abrir la carta de Adrián"><span class="back"></span><span class="flap"></span><span class="front"></span><span class="seal">🤎</span></button>
+      <p class="letter-hint">Toca el sobre para descubrir lo que hay dentro</p>
+      <div class="letter-paper" id="letterPaper">
+        <div class="mini-marks" aria-hidden="true">✦ ♫ 🐸 ✦</div>
+        <p class="salutation">Querida Alba:</p>
+        <p>Aunque haya muchos kilómetros entre nosotros, quería dejarte una pequeña sorpresa para cada día de diciembre. Espero que alguna te haga sonreír.</p>
+        <p class="sign">Con cariño, tu bobito 🤎</p>
+        <button class="letter-next" id="continueToGift">Ver mi regalo</button>
+      </div>
+    </div>
+  </section>
+  <section class="intro" id="intro" aria-label="Portada del regalo" hidden>
+    <div class="intro-inner">
+      <p class="intro-kicker">Alguien ha preparado algo para ti</p>
+      <div class="gift-art" aria-hidden="true"><div class="box"></div><div class="lid"></div><div class="ribbon-v"></div><div class="bow left"></div><div class="bow right"></div><div class="knot"></div></div>
+      <h1><em>Para</em> Alba</h1><p class="from">De parte de Adrián</p>
+      <button class="open-gift" id="openGift">Abrir mi regalo</button>
+    </div>
+  </section>
+  <div class="calendar-page" id="calendarPage" hidden>
+  <header>
+    <div class="eyebrow">Un diciembre para ti</div>
+    <h1>Alba <span class="heart">🤎</span></h1>
+    <p>Hay 24 puertas esperándote</p>
+    <div class="distance-line"><span>Valencia</span><span class="dash" aria-hidden="true"></span><span>🤎</span><span class="dash" aria-hidden="true"></span><span>Galicia</span></div>
+    <div class="personal-stamp">Para mi renacuaja 🐸 · y canciones de Aitana 🎵</div>
+  </header>
+  <main>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="grid" id="calendar" aria-label="Calendario de Adviento"></div>
+    <p class="note">Cada puerta se abre en su día, según la hora de España. Puedes volver a leer las anteriores cuando quieras.</p>
+    <section class="reply-card" aria-labelledby="replyTitle">
+      <h2 id="replyTitle">Una notita de vuelta 💌</h2>
+      <p>Si te apetece, cuéntame qué puerta te gustó más o qué plan a distancia te hace ilusión.</p>
+      <form id="replyForm">
+        <label for="favoriteDoor">Mi puerta favorita</label>
+        <select id="favoriteDoor"><option value="">Prefiero no elegir una</option></select>
+        <label for="replyText">Mi mensaje para Adrián</label>
+        <textarea id="replyText" maxlength="500" placeholder="Escribe aquí tu notita…" required></textarea>
+        <button type="submit">Compartir mi notita</button>
+        <p id="replyStatus" role="status" aria-live="polite"></p>
+        <p class="privacy-note">La página no envía ni guarda tu respuesta en un servidor. Tú eliges por dónde compartirla.</p>
+      </form>
+    </section>
+  </main>
+  </div>
+  <dialog id="surprise" aria-labelledby="cardTitle">
+    <div class="card">
+      <div class="ornament" aria-hidden="true">✦ 🤎 ✦</div>
+      <p class="date" id="cardDate"></p>
+      <h2 id="cardTitle"></h2>
+      <div class="song-gift" id="songGift" hidden><strong id="songTitle"></strong><iframe id="songFrame" title="Canción de Aitana" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><p>Para escucharla, toca ▶ en el vídeo. Si tu móvil no lo abre aquí:</p><a id="songLink" href="#" target="_blank" rel="noopener noreferrer">▶ Abrir canción en YouTube</a></div>
+      <p class="message" id="cardMessage"></p>
+      <figure class="photo-frame" id="photoFrame" hidden><img id="cardPhoto" alt="Foto sorpresa para Alba"><figcaption>Un recuerdo para ti 🤎</figcaption></figure>
+      <div class="coupon" id="coupon" hidden><small>VALE POR</small><strong>Besos x10</strong><small>Para cuando podamos vernos</small></div>
+      <p class="signature">Con cariño, Adrián</p>
+      <button class="close" id="close" aria-label="Cerrar puerta">×</button>
+    </div>
+  </dialog>
+  <script>
+    const messages = [
+      'Hola, albita. Te mando muchos besitos y mucho cariño. Ya estamos en diciembre y seguimos conociéndonos, cada día un poquito más cerca. 🤎',
+      'Renacuajaaaa, está tu bobito aquí de nuevo. Tu niño te quiere mucho y eres la mejor novia.',
+      'Tres cosas tuyas que me encantan: cómo me haces sonreír con un mensaje, las ganas que tengo de escucharte y todo lo que voy descubriendo de ti.',
+      'Albita, hoy quiero saber una cosa: ¿cuál es tu recuerdo favorito de este primer mes? Puede ser un mensaje, una llamada o una tontería que nos hizo reír. Luego te cuento el mío. 🤎',
+      'Vale por elegir nuestro próximo plan a distancia. Tú dices qué hacemos y yo me encargo de prepararlo.',
+      'Hay días normales que se vuelven especiales solo porque hablo contigo. Hoy quería recordártelo, renacuaja.',
+      'He elegido una canción de Aitana para esta puerta. Escúchala y dime cuál escogerías tú para nosotros. La podemos escuchar a la vez. 🎵',
+      'Llevamos solo un mes y todavía no nos hemos visto, pero ya hay momentos de nuestras llamadas y mensajes que me sacan una sonrisa. ¿Cuál ha sido tu favorito hasta ahora? 🤎',
+      'Hoy quiero que elijamos una foto que nos guste a los dos, aunque sea de una de nuestras videollamadas. Me encantará saber por qué la escoges. 📷',
+      'Vale por una noche de peli a distancia: la ponemos a la vez y la comentamos por llamada. 🍿',
+      'Entre Valencia y Galicia hay muchos kilómetros, pero tus mensajes consiguen que te sienta un poquito más cerca.',
+      'Juego rápido: dime tres cosas pequeñas que te gustaría que hiciéramos juntos por videollamada. Yo también haré mi lista.',
+      'Hoy te mando un abrazo en palabras, renacuaja. Ojalá este mensaje te acompañe un ratito en un día difícil.',
+      'Vale por una videollamada sin prisas. Tú eliges el momento y el tema, o simplemente nos contamos el día.',
+      'Si tuvieras que ponerle título a este primer mes nuestro, ¿cuál sería? Yo estoy pensando el mío.',
+      'Gracias por encontrar ratitos para hablar conmigo. Me hace ilusión conocer cada día un poquito más de ti.',
+      'Reto: mándame una foto de algo bonito que veas hoy en Galicia. Yo te mandaré una de Valencia. Así compartimos un pedacito de nuestros días. 📷',
+      'Vale por elegir un juego para hacer juntos online. Puede ser de preguntas, adivinanzas o el que se te ocurra.',
+      'Hay cosas que aún no sé de ti y me encanta descubrirlas. Hoy quiero preguntarte: ¿qué te hace sonreír incluso en un mal día?',
+      'Renacuaja, ¿qué momento de nuestras conversaciones te ha hecho reír más este mes? Quiero saber si recordamos el mismo.',
+      'Quedan poquitos días para Navidad. Me ilusiona que podamos compartir este diciembre, aunque cada uno esté en una punta distinta del mapa.',
+      'Vale por una llamada larga para contarnos cómo ha ido el día, sin mirar el reloj. ☎️',
+      'Mañana se abre la última puerta. Gracias por acompañarme en este primer mes nuestro y por hacer que la distancia pese un poquito menos.',
+      'Feliz Nochebuena, Alba. 🤎 Desde Valencia te mando todo mi cariño hasta Galicia. Apenas llevamos un mes, pero me hace mucha ilusión seguir conociéndote, compartir canciones y llamadas, y ver qué recuerdos vamos creando con el tiempo. Tu bobito te quiere mucho.'
+    ];
+    const grid=document.querySelector('#calendar'),status=document.querySelector('#status'),dialog=document.querySelector('#surprise');
+    const photos={2:'alba-1.jpg',4:'alba-2.jpg',7:'alba-5.jpg',9:'alba-6.jpg',13:'alba-3.jpg',17:'alba-4.jpg',20:'foto-divertida.jpg',24:'nosotros.jpg'};
+    const songs={7:{title:'Aitana, Cali Y El Dandee · +',id:'pPoAE5DnQRg'},24:{title:'Aitana · Vas A Quedarte',id:'e8vI0pYLcYU'}};
+    const preview=new URLSearchParams(location.search).get('prueba')==='1';
+    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
+    const available=preview?24:parts.year>2026?24:parts.year<2026?0:parts.month>12?24:parts.month<12?0:Math.min(parts.day,24);
+    const opened=new Set(JSON.parse(localStorage.getItem('alba-opened-2026')||'[]'));
+    status.textContent=preview?'Vista de prueba: abre cualquier puerta para ver la sorpresa':available===0?'La primera puerta se abre el 1 de diciembre':available===24?'¡Ya puedes abrir las 24 puertas!':`Hoy puedes abrir hasta la puerta ${available}`;
+    if(preview) document.querySelector('.note').textContent='Esta es una vista de prueba. En el enlace normal, cada puerta se desbloquea en su día según la hora de España.';
+    function show(day){document.querySelector('#cardDate').textContent=`PUERTA ${day} · ${day} de diciembre`;document.querySelector('#cardTitle').textContent=day===24?'Para ti, Alba':`${day} de diciembre`;document.querySelector('#cardMessage').textContent=messages[day-1];document.querySelector('#coupon').hidden=day!==1;const frame=document.querySelector('#photoFrame'),photo=document.querySelector('#cardPhoto');frame.hidden=!photos[day];if(photos[day])photo.src='photos/'+photos[day];else photo.removeAttribute('src');const song=document.querySelector('#songGift');song.hidden=!songs[day];if(songs[day]){document.querySelector('#songTitle').textContent='🎵 '+songs[day].title;document.querySelector('#songLink').href='https://www.youtube.com/watch?v='+songs[day].id;document.querySelector('#songFrame').src='https://www.youtube-nocookie.com/embed/'+songs[day].id+'?rel=0'}dialog.showModal();}
+    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const musicDialog=document.querySelector('#musicDialog'),musicFrame=document.querySelector('#musicFrame');
+    document.querySelector('#musicToggle').addEventListener('click',()=>{musicFrame.src='https://www.youtube-nocookie.com/embed/e8vI0pYLcYU?autoplay=1&rel=0';musicDialog.showModal()});
+    document.querySelector('#closeMusic').addEventListener('click',()=>musicDialog.close());
+    musicDialog.addEventListener('close',()=>musicFrame.removeAttribute('src'));
+    musicDialog.addEventListener('click',event=>{if(event.target===musicDialog)musicDialog.close()});
+    document.querySelector('#openLetter').addEventListener('click',()=>{const letter=document.querySelector('#letterIntro');if(letter.classList.contains('unsealed'))return;letter.classList.add('unsealed');setTimeout(()=>{letter.classList.add('letter-open');document.querySelector('#continueToGift').focus()},reducedMotion?0:580)});
+    document.querySelector('#continueToGift').addEventListener('click',()=>{document.querySelector('#letterIntro').hidden=true;document.querySelector('#intro').hidden=false;document.querySelector('#openGift').focus()});
+    document.querySelector('#openGift').addEventListener('click',()=>{const cover=document.querySelector('#intro');cover.classList.add('opening-gift');setTimeout(()=>{cover.hidden=true;const page=document.querySelector('#calendarPage');page.hidden=false;page.classList.add('revealed');window.scrollTo(0,0)},reducedMotion?0:650)});
+    for(const day of [9,16,18,21,20,14,22,5,11,8,2,23,10,1,3,4,15,12,17,13,6,19,7,24]){
+      const button=document.createElement('button');button.type='button';button.className='door'+(day===24?' special':'')+([9,18,21].includes(day)?' wide':'')+(['green','stripe','white',''].at((day*7)%4)?' '+['green','stripe','white',''].at((day*7)%4):'')+(day>available?' locked':opened.has(day)?' opened':'');button.innerHTML=`<span>${day}</span><small>${day>available?'🔒':opened.has(day)?'Volver a leer':'Abrir'}</small><i class="spark" aria-hidden="true">✦</i>`;button.disabled=day>available;button.setAttribute('aria-label',`Puerta ${day}, ${day>available?'se abre el '+day+' de diciembre':opened.has(day)?'ya abierta':'lista para abrir'}`);
+      button.addEventListener('click',()=>{if(button.classList.contains('opening'))return;button.classList.add('opening');button.setAttribute('aria-busy','true');setTimeout(()=>{button.classList.remove('opening');button.removeAttribute('aria-busy');if(!preview){opened.add(day);localStorage.setItem('alba-opened-2026',JSON.stringify([...opened]));}button.classList.add('opened');button.querySelector('small').textContent='Volver a leer';show(day)},reducedMotion?0:720)});grid.append(button);
+    }
+    document.querySelector('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});dialog.addEventListener('close',()=>document.querySelector('#songFrame').removeAttribute('src'));
+    const favoriteDoor=document.querySelector('#favoriteDoor'),replyText=document.querySelector('#replyText'),replyStatus=document.querySelector('#replyStatus');
+    for(let day=1;day<=24;day++){const option=document.createElement('option');option.value=String(day);option.textContent=`Puerta ${day}`;favoriteDoor.append(option)}
+    replyText.value=localStorage.getItem('alba-reply-draft')||'';
+    replyText.addEventListener('input',()=>localStorage.setItem('alba-reply-draft',replyText.value));
+    document.querySelector('#replyForm').addEventListener('submit',async event=>{event.preventDefault();const note=`💌 Una notita para Adrián\n${favoriteDoor.value?'Mi puerta favorita: '+favoriteDoor.value+'\n':''}${replyText.value.trim()}`;if(navigator.share){try{await navigator.share({title:'Una notita para Adrián',text:note});replyStatus.textContent='Notita compartida.'}catch(error){replyStatus.textContent=error.name==='AbortError'?'No se ha compartido. Tu texto sigue aquí.':'No se pudo abrir el menú para compartir.'}}else if(navigator.clipboard){await navigator.clipboard.writeText(note);replyStatus.textContent='Nota copiada. Pégala en vuestro chat.'}else{replyStatus.textContent='Copia tu nota y pégala en vuestro chat.'}});
+  </script>
+</body>
+</html>
+
