@@ -142,8 +142,7 @@
     const grid=document.querySelector('#calendar'),status=document.querySelector('#status'),dialog=document.querySelector('#surprise');
     const photos={2:'alba-1.jpg',4:'alba-2.jpg',7:'alba-5.jpg',9:'alba-6.jpg',13:'alba-3.jpg',17:'alba-4.jpg',20:'foto-divertida.jpg',24:'nosotros.jpg'};
     const songs={7:{title:'Aitana, Cali Y El Dandee · +',id:'pPoAE5DnQRg'},24:{title:'Aitana · Vas A Quedarte',id:'e8vI0pYLcYU'}};
-    const params=new URLSearchParams(location.search),preview=params.get('prueba')==='1';
-    const simulatedDay=preview&&/^(?:[0-9]|1[0-9]|2[0-4])$/.test(params.get('dia')||'')?Number(params.get('dia')):null;
+    const preview=false,simulatedDay=null;
     async function serverNow(){try{const response=await fetch(location.pathname+'?fecha='+Date.now(),{method:'HEAD',cache:'no-store'}),date=response.headers.get('Date');return response.ok&&date?new Date(date):null}catch{return null}}
     const checkedNow=preview?new Date():await serverNow();
     const parts=checkedNow?Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(checkedNow).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)])):null;
