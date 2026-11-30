@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#661a35">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Un diciembre para Adrián ✨</title>
+  <style>
+    :root{font:16px/1.5 system-ui,sans-serif;color:#fff4e7;background:#241622}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(circle at 50% -10%,#63243f 0,#32192c 48%,#20151f 100%)}
+    .stars{position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(#ffe9ac 1px,transparent 1.5px);background-size:45px 52px}
+    .wrap{position:relative;max-width:760px;margin:auto;padding:2rem 1rem 4rem}
+    header{text-align:center}.eyebrow{font-size:.77rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#eccd88}h1{font:400 clamp(2.6rem,9vw,4.7rem)/1.08 Georgia,serif;margin:.5rem 0;color:#ffe9bf}header p{max-width:32rem;margin:.5rem auto;color:#f2d8d1}.frog{font-size:1.55rem}
+    .timebox{margin:1.5rem auto 1.8rem;border:1px solid #d5ad725c;background:#fff7e90e;border-radius:16px;padding:1rem;text-align:center;max-width:520px;box-shadow:0 12px 30px #130b1760}.timebox strong{display:block;color:#ffdfaa;font-size:1.05rem}.timebox small{display:block;color:#eac9c1;margin-top:.35rem;font-size:.81rem}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.door{position:relative;aspect-ratio:1;border:2px solid #f3d996;border-radius:13px;background:linear-gradient(145deg,#9d2b4a,#68182f);color:#fff3dc;font:400 clamp(1.7rem,6vw,2.4rem) Georgia,serif;box-shadow:0 7px 0 #5c273d,0 13px 22px #0e07183b;cursor:pointer;transition:transform .18s,filter .18s}.door:before{content:"";position:absolute;left:46%;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#d9aa50,#ffe3a0,#c49344)}.door:after{content:"";position:absolute;top:44%;left:0;right:0;height:12%;background:linear-gradient(#c79a48,#ffe1a0,#c29243)}.door span{position:relative;z-index:1;display:grid;place-items:center;width:2.2em;height:2.2em;margin:auto;background:#812340;border:1px solid #e8c67f;border-radius:50%;box-shadow:0 4px 10px #32101d70}.door:hover:not(:disabled){transform:translateY(-4px)}.door:focus-visible,.close:focus-visible{outline:3px solid #ffe3a0;outline-offset:3px}.door:disabled{cursor:not-allowed;filter:grayscale(.55) brightness(.73)}.door.opened span{background:#a76c47}.door.special{background:linear-gradient(145deg,#d5a74e,#a46a27);color:#321324}.door.special span{background:#fff0c4;color:#642034}
+    .hint{text-align:center;color:#e6c6c1;font-size:.85rem;margin:1.7rem auto;max-width:34rem}
+    dialog{border:0;border-radius:20px;padding:1.6rem;background:#fff9f0;color:#4f2130;width:min(90vw,500px);max-height:85svh;box-shadow:0 24px 80px #0008}dialog::backdrop{background:#1b0c1ccc;backdrop-filter:blur(4px)}dialog .kicker{color:#a76c47;font-weight:800;font-size:.8rem;letter-spacing:.15em}dialog h2{font:400 2rem Georgia,serif;margin:.35rem 2rem 1rem 0}dialog p{font:1.2rem/1.55 Georgia,serif;white-space:pre-line}.close{position:absolute;top:.8rem;right:.8rem;border:0;border-radius:50%;width:2.3rem;height:2.3rem;background:#f0e2d7;color:#63243f;font-size:1.4rem;cursor:pointer}
+    @media(max-width:440px){.wrap{padding:.9rem .75rem 3rem}.grid{gap:.42rem}.door{border-radius:8px}.door span{font-size:.85em}}
+    @media(prefers-reduced-motion:reduce){.door{transition:none}dialog::backdrop{backdrop-filter:none}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <header><div class="eyebrow">Una sorpresa cada día</div><h1>Para Adrián ✨</h1><p>Un calendario para quien preparó uno con tanto cariño. Valencia, Alba, música y pequeñas cosas que alegran diciembre. <span class="frog">🐸</span></p></header>
+    <div class="timebox"><strong id="status">Comprobando la hora de España…</strong><small id="clock">Las puertas se desbloquean a las 00:00, hora de Madrid.</small></div>
+    <main><div class="grid" id="calendar" aria-label="Calendario de Adviento para Adrián"></div><p class="hint">Vuelve mañana para la siguiente. Puedes releer las anteriores cuando quieras.</p></main>
+  </div>
+  <dialog id="surprise" aria-labelledby="title"><button class="close" id="close" aria-label="Cerrar sorpresa">×</button><div class="kicker" id="date"></div><h2 id="title"></h2><p id="message"></p></dialog>
+  <script>
+    (async()=>{
+      const messages=[
+        '¡Funcionó, Adrián! Si esta puerta se ha abierto, ya es 1 de diciembre en España. Tu primera sorpresa: tú también mereces recibir algo bonito. ✨',
+        'Hoy apunta una cosa que te haya hecho sonreír. Puede ser un mensaje de Alba, una canción o una tontería pequeña. Guárdala para releerla luego. 🤎',
+        'Reto valenciano: haz una foto de un rincón de Valencia que te guste. No hace falta enviarla hoy; puede quedarse como recuerdo tuyo. 📷',
+        'Por fin viernes. Si os viene bien hablar este fin de semana, prepara una pregunta divertida para Alba. Que la llamada empiece con una sonrisa. ☎️',
+        'Sábado libre para un plan a distancia: película, juego o una charla sin prisas. El mejor plan es el que os apetezca a los dos. 🍿',
+        'Domingo de pausa. Si hoy habláis, cuéntale también algo bueno que te haya pasado a ti esta semana. Tu día importa. 🌙',
+        'Pon una canción de Aitana que te guste. Escúchala por ti y piensa qué imagen pondrías de fondo si fuera la banda sonora de tu diciembre. 🎵',
+        'Mini misión: escribe tres cosas que has hecho bien este mes, por pequeñas que sean. La primera puede ser haber creado un regalo tan especial. ✨',
+        'Hoy mira una foto que te guste y recuerda qué había fuera de la imagen: el momento, la conversación o la risa. 📷',
+        'Un vale para descansar un rato sin tener que producir nada. Una tarde también puede ser buena simplemente porque fue tranquila. ☕',
+        'Viernes otra vez. Si hoy os llamáis, haz una pregunta que todavía no le hayas hecho a Alba. Conocerla despacio también tiene magia. 🤎',
+        'Sábado de juego: elegid tres palabras al azar y cread juntos una historia absurda por llamada. Cuanto más rara, mejor. 🎲',
+        'Domingo para una conversación larga si os apetece. Si no, un mensaje bonito también cuenta. No hay que forzar el plan. 🌙',
+        'Un recordatorio: no hace falta que todo salga perfecto para que el detalle sea sincero. Este calendario lo demuestra. ✨',
+        'Hoy hazte una pregunta sencilla: ¿qué te apetece aprender o probar antes de que termine el año? Apunta una idea. 📝',
+        'Reto de dos minutos: sal a mirar el cielo desde Valencia. El mismo cielo llega hasta Galicia, aunque lo veáis desde sitios distintos. ⭐',
+        'Elige una canción que te ponga de buen humor y date permiso para escucharla entera, sin hacer otra cosa a la vez. 🎧',
+        '¡Viernes! Si os apetece, proponle una llamada con un juego de preguntas. Ten preparada una que también te gustaría responder. ☎️',
+        'Sábado de plan compartido: podéis poner la misma película o canción y comentarla por llamada. También vale reíros de cualquier tontería. 🍿',
+        'Domingo de balance: piensa en tu momento favorito de una llamada de este mes. Guárdalo, aunque sea una frase pequeña. 🤎',
+        'Quedan pocos días para Navidad. Haz una lista de tres cosas sencillas que te gustaría disfrutar antes de que acabe diciembre. 🎄',
+        'Hoy toca un mensaje para ti: tu ilusión por hacer regalos bonitos es una cualidad preciosa. Acuérdate de cuidarte también. ✨',
+        'Mañana termina este calendario. Busca un ratito para volver a abrir la puerta que más te haya gustado. ¿Por qué esa? 💌',
+        'Feliz Nochebuena, Adrián. Espero que este diciembre te haya regalado canciones, risas y momentos tuyos que merezca la pena recordar. Gracias por poner tanto cariño en los demás. 🤎'
+      ];
+      const calendar=document.querySelector('#calendar'),status=document.querySelector('#status'),clock=document.querySelector('#clock'),dialog=document.querySelector('#surprise');
+      async function serverNow(){try{const response=await fetch(location.pathname+'?fecha='+Date.now(),{method:'HEAD',cache:'no-store'}),date=response.headers.get('Date');return response.ok&&date?new Date(date):null}catch{return null}}
+      const now=await serverNow();
+      const format=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      const dateParts=now?Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now).filter(part=>part.type!=='literal').map(part=>[part.type,Number(part.value)])):null;
+      const available=!dateParts?0:dateParts.year>2026?24:dateParts.year<2026?0:dateParts.month>12?24:dateParts.month<12?0:Math.min(dateParts.day,24);
+      const dateKey=value=>new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).format(value);
+      if(now){clock.textContent='Hora comprobada: '+format.format(now)+' (Madrid)';status.textContent=available===0?'La primera puerta se abre el 1 de diciembre a las 00:00':available===24?'Las 24 puertas ya están abiertas':`Puedes abrir hasta la puerta ${available}`;const loaded=dateKey(now);const refresh=async()=>{const current=await serverNow();if(current&&dateKey(current)!==loaded)location.reload()};setInterval(refresh,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}else{status.textContent='No he podido comprobar la hora';clock.textContent='Conéctate a internet y recarga. Por seguridad, las puertas siguen cerradas.'}
+      const opened=new Set(JSON.parse(localStorage.getItem('adrian-opened-2026')||'[]'));
+      for(let day=1;day<=24;day++){const button=document.createElement('button');button.type='button';button.className='door'+(day===24?' special':'')+(opened.has(day)?' opened':'');button.innerHTML=`<span>${day}</span>`;button.disabled=day>available;button.setAttribute('aria-label',`Puerta ${day}, ${day>available?'cerrada hasta el '+day+' de diciembre':opened.has(day)?'ya abierta':'lista para abrir'}`);button.addEventListener('click',()=>{opened.add(day);localStorage.setItem('adrian-opened-2026',JSON.stringify([...opened]));button.classList.add('opened');document.querySelector('#date').textContent=`PUERTA ${day} · ${day} DE DICIEMBRE`;document.querySelector('#title').textContent=day===24?'Para ti, Adrián':`Sorpresa ${day}`;document.querySelector('#message').textContent=messages[day-1];dialog.showModal()});calendar.append(button)}
+      document.querySelector('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+    })();
+  </script>
+</body>
+</html>

@@ -112,6 +112,7 @@
     </div>
   </dialog>
   <script>
+    (async()=>{
     const messages = [
       'Hola, albita. Te mando muchos besitos y mucho cariño. Ya estamos en diciembre y seguimos conociéndonos, cada día un poquito más cerca. 🤎',
       'Renacuajaaaa, está tu bobito aquí de nuevo. Tu niño te quiere mucho y eres la mejor novia.',
@@ -143,12 +144,14 @@
     const songs={7:{title:'Aitana, Cali Y El Dandee · +',id:'pPoAE5DnQRg'},24:{title:'Aitana · Vas A Quedarte',id:'e8vI0pYLcYU'}};
     const params=new URLSearchParams(location.search),preview=params.get('prueba')==='1';
     const simulatedDay=preview&&/^(?:[0-9]|1[0-9]|2[0-4])$/.test(params.get('dia')||'')?Number(params.get('dia')):null;
-    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
-    const madridDate=()=>new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).format(new Date());
-    if(!preview){const loadedDate=madridDate();const refreshForNewDay=()=>{if(madridDate()!==loadedDate)location.reload()};setInterval(refreshForNewDay,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshForNewDay()})}
-    const available=preview?(simulatedDay??24):parts.year>2026?24:parts.year<2026?0:parts.month>12?24:parts.month<12?0:Math.min(parts.day,24);
+    async function serverNow(){try{const response=await fetch(location.pathname+'?fecha='+Date.now(),{method:'HEAD',cache:'no-store'}),date=response.headers.get('Date');return response.ok&&date?new Date(date):null}catch{return null}}
+    const checkedNow=preview?new Date():await serverNow();
+    const parts=checkedNow?Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(checkedNow).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)])):null;
+    const madridDate=instant=>new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).format(instant);
+    if(!preview){const loadedDate=checkedNow?madridDate(checkedNow):null;const refreshForNewDay=async()=>{const current=await serverNow();if(current&&(!loadedDate||madridDate(current)!==loadedDate))location.reload()};setInterval(refreshForNewDay,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshForNewDay()})}
+    const available=preview?(simulatedDay??24):!parts?0:parts.year>2026?24:parts.year<2026?0:parts.month>12?24:parts.month<12?0:Math.min(parts.day,24);
     const opened=new Set(JSON.parse(localStorage.getItem('alba-opened-2026')||'[]'));
-    status.textContent=preview?(simulatedDay===null?'Vista de prueba: abre cualquier puerta para ver la sorpresa':`Simulación del ${simulatedDay} de diciembre: puertas 1 a ${simulatedDay} disponibles`):available===0?'La primera puerta se abre el 1 de diciembre':available===24?'¡Ya puedes abrir las 24 puertas!':`Hoy puedes abrir hasta la puerta ${available}`;
+    status.textContent=preview?(simulatedDay===null?'Vista de prueba: abre cualquier puerta para ver la sorpresa':`Simulación del ${simulatedDay} de diciembre: puertas 1 a ${simulatedDay} disponibles`):!checkedNow?'No se pudo comprobar la fecha. Conéctate a internet y recarga la página.':available===0?'La primera puerta se abre el 1 de diciembre':available===24?'¡Ya puedes abrir las 24 puertas!':`Hoy puedes abrir hasta la puerta ${available}`;
     if(preview){document.querySelector('#previewDays').hidden=false;document.querySelectorAll('#previewDays a').forEach(link=>{if(link.getAttribute('href')===(simulatedDay===null?'?prueba=1':`?prueba=1&dia=${simulatedDay}`))link.setAttribute('aria-current','page')});document.querySelector('.note').textContent='Esto es una simulación. El enlace normal utiliza la fecha real de España para desbloquear una puerta cada día.'}
     function show(day){document.querySelector('#cardDate').textContent=`PUERTA ${day} · ${day} de diciembre`;document.querySelector('#cardTitle').textContent=day===24?'Para ti, Alba':`${day} de diciembre`;document.querySelector('#cardMessage').textContent=messages[day-1];document.querySelector('#coupon').hidden=day!==1;const frame=document.querySelector('#photoFrame'),photo=document.querySelector('#cardPhoto');frame.hidden=!photos[day];if(photos[day])photo.src='photos/'+photos[day];else photo.removeAttribute('src');const song=document.querySelector('#songGift');song.hidden=!songs[day];if(songs[day]){document.querySelector('#songTitle').textContent='🎵 '+songs[day].title;document.querySelector('#songLink').href='https://www.youtube.com/watch?v='+songs[day].id;document.querySelector('#songFrame').src='https://www.youtube-nocookie.com/embed/'+songs[day].id+'?rel=0'}dialog.showModal();}
     const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -170,6 +173,7 @@
     replyText.value=localStorage.getItem('alba-reply-draft')||'';
     replyText.addEventListener('input',()=>localStorage.setItem('alba-reply-draft',replyText.value));
     document.querySelector('#replyForm').addEventListener('submit',async event=>{event.preventDefault();const note=`💌 Una notita para Adrián\n${favoriteDoor.value?'Mi puerta favorita: '+favoriteDoor.value+'\n':''}${replyText.value.trim()}`;if(navigator.share){try{await navigator.share({title:'Una notita para Adrián',text:note});replyStatus.textContent='Notita compartida.'}catch(error){replyStatus.textContent=error.name==='AbortError'?'No se ha compartido. Tu texto sigue aquí.':'No se pudo abrir el menú para compartir.'}}else if(navigator.clipboard){await navigator.clipboard.writeText(note);replyStatus.textContent='Nota copiada. Pégala en vuestro chat.'}else{replyStatus.textContent='Copia tu nota y pégala en vuestro chat.'}});
+    })();
   </script>
 </body>
 </html>
