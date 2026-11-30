@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263f58">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Un diciembre para papá ⭐</title>
+  <style>
+    :root{font:16px/1.5 system-ui,sans-serif;color:#fff4e7;background:#241622}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(circle at 50% -10%,#63243f 0,#32192c 48%,#20151f 100%)}
+    .stars{position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(#ffe9ac 1px,transparent 1.5px);background-size:45px 52px}
+    .wrap{position:relative;max-width:760px;margin:auto;padding:2rem 1rem 4rem}
+    header{text-align:center}.eyebrow{font-size:.77rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#eccd88}h1{font:400 clamp(2.6rem,9vw,4.7rem)/1.08 Georgia,serif;margin:.5rem 0;color:#ffe9bf}header p{max-width:32rem;margin:.5rem auto;color:#f2d8d1}.frog{font-size:1.55rem}
+    .timebox{margin:1.5rem auto 1.8rem;border:1px solid #d5ad725c;background:#fff7e90e;border-radius:16px;padding:1rem;text-align:center;max-width:520px;box-shadow:0 12px 30px #130b1760}.timebox strong{display:block;color:#ffdfaa;font-size:1.05rem}.timebox small{display:block;color:#eac9c1;margin-top:.35rem;font-size:.81rem}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.door{position:relative;aspect-ratio:1;border:2px solid #f3d996;border-radius:13px;background:linear-gradient(145deg,#9d2b4a,#68182f);color:#fff3dc;font:400 clamp(1.7rem,6vw,2.4rem) Georgia,serif;box-shadow:0 7px 0 #5c273d,0 13px 22px #0e07183b;cursor:pointer;transition:transform .18s,filter .18s}.door:before{content:"";position:absolute;left:46%;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#d9aa50,#ffe3a0,#c49344)}.door:after{content:"";position:absolute;top:44%;left:0;right:0;height:12%;background:linear-gradient(#c79a48,#ffe1a0,#c29243)}.door span{position:relative;z-index:1;display:grid;place-items:center;width:2.2em;height:2.2em;margin:auto;background:#812340;border:1px solid #e8c67f;border-radius:50%;box-shadow:0 4px 10px #32101d70}.door:hover:not(:disabled){transform:translateY(-4px)}.door:focus-visible,.close:focus-visible{outline:3px solid #ffe3a0;outline-offset:3px}.door:disabled{cursor:not-allowed;filter:grayscale(.55) brightness(.73)}.door.opened span{background:#a76c47}.door.special{background:linear-gradient(145deg,#d5a74e,#a46a27);color:#321324}.door.special span{background:#fff0c4;color:#642034}
+    .hint{text-align:center;color:#e6c6c1;font-size:.85rem;margin:1.7rem auto;max-width:34rem}
+    dialog{border:0;border-radius:20px;padding:1.6rem;background:#fff9f0;color:#4f2130;width:min(90vw,500px);max-height:85svh;box-shadow:0 24px 80px #0008}dialog::backdrop{background:#1b0c1ccc;backdrop-filter:blur(4px)}dialog .kicker{color:#a76c47;font-weight:800;font-size:.8rem;letter-spacing:.15em}dialog h2{font:400 2rem Georgia,serif;margin:.35rem 2rem 1rem 0}dialog p{font:1.2rem/1.55 Georgia,serif;white-space:pre-line}.close{position:absolute;top:.8rem;right:.8rem;border:0;border-radius:50%;width:2.3rem;height:2.3rem;background:#f0e2d7;color:#63243f;font-size:1.4rem;cursor:pointer}
+    @media(max-width:440px){.wrap{padding:.9rem .75rem 3rem}.grid{gap:.42rem}.door{border-radius:8px}.door span{font-size:.85em}}
+    @media(prefers-reduced-motion:reduce){.door{transition:none}dialog::backdrop{backdrop-filter:none}}
+    body{background:radial-gradient(circle at 50% -10%,#4c6981 0,#243d58 48%,#172633 100%)}h1{color:#fff0c8}.door{background:linear-gradient(145deg,#47718e,#22465e);box-shadow:0 7px 0 #173146,0 13px 22px #0e171f3b}.door span{background:#2f5c79}.door.opened{background:linear-gradient(145deg,#e1c892,#b9975a);border-style:dashed;box-shadow:0 3px 0 #173146}.door.opened:before,.door.opened:after{opacity:0}.door.opened span{background:#fff7e7;color:#28445d}.door .badge{position:absolute;right:.4rem;top:.3rem;z-index:3;font:700 1rem system-ui,sans-serif}.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem 1rem;font-size:.81rem;color:#e5d7c2;margin:-.35rem 0 1.1rem}dialog{color:#2b4052}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <header><div class="eyebrow">Una sorpresa cada día</div><h1>Para papá ⭐</h1><p>Veinticuatro pequeños detalles de Adrián para acompañarte hasta Nochebuena. Abre una puerta cada día.</p></header>
+    <div class="timebox"><strong id="status">Comprobando la hora de España…</strong><small id="clock">Las puertas se desbloquean a las 00:00, hora de Madrid.</small></div>
+    <main><div class="legend" aria-label="Estados de las puertas"><span>🔒 Cerrada</span><span>🎁 Disponible</span><span>✓ Ya abierta</span></div><div class="grid" id="calendar" aria-label="Calendario de Adviento para papá"></div><p class="hint">Cada día se desbloquea una puerta. Las que ya abriste se pueden volver a leer.</p></main>
+  </div>
+  <dialog id="surprise" aria-labelledby="title"><button class="close" id="close" aria-label="Cerrar sorpresa">×</button><div class="kicker" id="date"></div><h2 id="title"></h2><p id="message"></p></dialog>
+  <script>
+    (async()=>{
+      const messages=[
+        'Empieza diciembre, papá. Te he preparado una pequeña sorpresa para cada día hasta Nochebuena. Espero que te saque alguna sonrisa. ⭐',
+        'Hoy quiero darte las gracias por los momentos que hemos compartido, incluso los más sencillos. A veces son los que más se recuerdan. 🤎',
+        'Vale por elegir una película para ver juntos. Tú eliges el género y yo llevo las palomitas. 🍿',
+        'Pregunta del viernes: ¿qué cosa te hizo reír de verdad esta semana? Luego te cuento la mía. 😄',
+        'Vale por un paseo sin rumbo fijo. Lo importante es salir, hablar y disfrutar del rato. 🚶',
+        'Domingo de descanso: espero que hoy encuentres un momento para hacer algo que te apetezca solo a ti. ☕',
+        'Elige una canción que te guste mucho y cuéntame por qué la recuerdas. Quizá acabe añadiéndola a mi lista. 🎵',
+        'Vale por echarte una mano con una tarea pendiente. Dime cuál y buscamos un rato para hacerla juntos. 🛠️',
+        'Si pudieras volver a visitar un lugar que te gustó, ¿cuál escogerías? Me gustaría escuchar la historia. 🗺️',
+        'Hoy toca decirlo sin rodeos: te quiero, papá. 🤎',
+        '¡Es viernes! Vale por elegir un plan sencillo para el fin de semana: paseo, película o comida juntos. Tú mandas. ✨',
+        'Me gustaría que me contaras una anécdota de cuando eras pequeño. Seguro que hay alguna que todavía no conozco. 💬',
+        'Vale por preparar o elegir una comida que te guste. Después me dices cuál gana el premio de este año. 🍲',
+        'Gracias por las veces que has estado ahí. Aunque no siempre lo diga, me acuerdo. 🤎',
+        'Reto pequeño: guarda una foto o un recuerdo bonito de este año. Merece la pena volver a mirarlo. 📷',
+        'Vale por una charla sin mirar el reloj. Me apetece saber qué planes te ilusionan para el próximo año. ⭐',
+        'Hoy deseo que tengas un día tranquilo. No hace falta una gran ocasión para celebrar que estamos aquí. 🌿',
+        'Viernes de preguntas: ¿qué consejo te habría gustado escuchar cuando tenías mi edad? Te prometo que lo escucharé. 💭',
+        'Vale por un rato juntos haciendo lo que tú elijas. Puede ser algo nuevo o simplemente nuestro plan de siempre. 🎁',
+        'Domingo para reírnos: cuéntame tu recuerdo más divertido de este año. Yo buscaré el mío. 😄',
+        'Quedan pocos días para Navidad. Espero que esta semana te deje al menos un momento de calma y otro de alegría. ✨',
+        'Vale por ayudarte a preparar algo para estas fiestas. Dime qué hace falta y me pongo manos a la obra. 🎄',
+        'Mañana es Nochebuena. Gracias por abrir este regalo cada día; lo hice pensando en ti. 🤎',
+        'Feliz Nochebuena, papá. Gracias por los recuerdos, las conversaciones y el cariño. Espero que hoy disfrutes mucho. Te quiero. ⭐'
+      ];
+      const calendar=document.querySelector('#calendar'),status=document.querySelector('#status'),clock=document.querySelector('#clock'),dialog=document.querySelector('#surprise');
+      async function serverNow(){try{const response=await fetch(location.pathname+'?fecha='+Date.now(),{method:'HEAD',cache:'no-store'}),date=response.headers.get('Date');return response.ok&&date?new Date(date):null}catch{return null}}
+      const now=await serverNow();
+      const format=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      const dateParts=now?Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now).filter(part=>part.type!=='literal').map(part=>[part.type,Number(part.value)])):null;
+      const available=!dateParts?0:dateParts.year>2026?24:dateParts.year<2026?0:dateParts.month>12?24:dateParts.month<12?0:Math.min(dateParts.day,24);
+      const dateKey=value=>new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).format(value);
+      if(now){clock.textContent='Hora comprobada: '+format.format(now)+' (Madrid)';status.textContent=available===0?'La primera puerta se abre el 1 de diciembre a las 00:00':available===24?'Las 24 puertas ya están abiertas':`Puedes abrir hasta la puerta ${available}`;const loaded=dateKey(now);const refresh=async()=>{const current=await serverNow();if(current&&dateKey(current)!==loaded)location.reload()};const time=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(now).filter(part=>part.type!=='literal').map(part=>[part.type,Number(part.value)]));const secondsLeft=86400-time.hour*3600-time.minute*60-time.second;setTimeout(()=>{refresh();setInterval(refresh,1000)},Math.max(0,(secondsLeft-30)*1000));document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}else{status.textContent='No he podido comprobar la hora';clock.textContent='Conéctate a internet y recarga. Por seguridad, las puertas siguen cerradas.';setInterval(async()=>{if(await serverNow())location.reload()},10000)}
+      const opened=new Set(JSON.parse(localStorage.getItem('papa-opened-2026')||'[]'));
+      for(let day=1;day<=24;day++){const button=document.createElement('button');button.type='button';button.className='door'+(day===24?' special':'')+(day<=available&&opened.has(day)?' opened':'');button.innerHTML=`<span>${day}</span><small class="badge" aria-hidden="true">${day>available?'🔒':opened.has(day)?'✓':'🎁'}</small>`;button.disabled=day>available;button.setAttribute('aria-label',`Puerta ${day}, ${day>available?'cerrada hasta el '+day+' de diciembre':opened.has(day)?'ya abierta':'lista para abrir'}`);button.addEventListener('click',()=>{opened.add(day);localStorage.setItem('papa-opened-2026',JSON.stringify([...opened]));button.classList.add('opened');button.querySelector('.badge').textContent='✓';button.setAttribute('aria-label',`Puerta ${day}, ya abierta`);document.querySelector('#date').textContent=`PUERTA ${day} · ${day} DE DICIEMBRE`;document.querySelector('#title').textContent=day===24?'Para ti, papá':`Sorpresa ${day}`;document.querySelector('#message').textContent=messages[day-1];dialog.showModal()});calendar.append(button)}
+      document.querySelector('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+    })();
+  </script>
+</body>
+</html>
