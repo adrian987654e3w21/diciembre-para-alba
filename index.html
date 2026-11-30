@@ -41,6 +41,7 @@
     @media(prefers-reduced-motion:reduce){.envelope .flap{transition:none}.letter-intro.letter-open .letter-paper,.calendar-page.revealed .door{animation:none}}
     .music-toggle{position:fixed;z-index:20;right:14px;top:14px;border:1px solid #cfae88;border-radius:999px;background:#fff9efee;color:#76223b;padding:.65rem .9rem;box-shadow:0 4px 14px #59372a25;font:700 .8rem system-ui,sans-serif;cursor:pointer}.music-toggle:focus-visible{outline:3px solid #d89d42;outline-offset:3px}.music-dialog{width:min(92vw,480px);padding:1.5rem}.music-dialog h2{margin:.2rem 2rem 1rem 0;font-size:1.6rem;font-weight:400}.music-dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#24191c}.music-dialog p{font:.9rem/1.5 system-ui,sans-serif;color:#765c58}.music-dialog a{color:#76223b;font-weight:700}.music-dialog .close{top:.8rem;right:.8rem}
     .song-gift{margin:1rem 0 1.25rem;padding:.8rem;border:1px solid #e6d1bc;border-radius:14px;background:#fff4e8}.song-gift[hidden]{display:none}.song-gift strong{display:block;font:700 .9rem system-ui,sans-serif;color:#7b2540;margin:0 0 .6rem}.song-gift iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#24191c}.song-gift p{font:.86rem/1.4 system-ui,sans-serif;color:#745b55;margin:.6rem 0}.song-gift a{display:inline-block;margin-top:.2rem;border-radius:999px;background:#76223b;color:#fff;padding:.65rem .9rem;font:700 .83rem system-ui,sans-serif;text-decoration:none}
+    .preview-days{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin:0 auto 1rem;font:700 .8rem system-ui,sans-serif}.preview-days[hidden]{display:none}.preview-days a{border:1px solid #bb9c78;border-radius:999px;padding:.45rem .7rem;color:#76223b;text-decoration:none;background:#fff9f0}.preview-days a[aria-current="page"]{background:#76223b;color:#fff}
   </style>
 </head>
 <body>
@@ -79,6 +80,7 @@
   </header>
   <main>
     <p class="status" id="status" aria-live="polite"></p>
+    <nav class="preview-days" id="previewDays" aria-label="Simular día de diciembre" hidden><a href="?prueba=1&dia=1">Día 1</a><a href="?prueba=1&dia=2">Día 2</a><a href="?prueba=1&dia=3">Día 3</a><a href="?prueba=1&dia=5">Día 5</a><a href="?prueba=1&dia=6">Día 6</a><a href="?prueba=1">Todas</a></nav>
     <div class="grid" id="calendar" aria-label="Calendario de Adviento"></div>
     <p class="note">Cada puerta se abre en su día, según la hora de España. Puedes volver a leer las anteriores cuando quieras.</p>
     <section class="reply-card" aria-labelledby="replyTitle">
@@ -139,12 +141,15 @@
     const grid=document.querySelector('#calendar'),status=document.querySelector('#status'),dialog=document.querySelector('#surprise');
     const photos={2:'alba-1.jpg',4:'alba-2.jpg',7:'alba-5.jpg',9:'alba-6.jpg',13:'alba-3.jpg',17:'alba-4.jpg',20:'foto-divertida.jpg',24:'nosotros.jpg'};
     const songs={7:{title:'Aitana, Cali Y El Dandee · +',id:'pPoAE5DnQRg'},24:{title:'Aitana · Vas A Quedarte',id:'e8vI0pYLcYU'}};
-    const preview=new URLSearchParams(location.search).get('prueba')==='1';
+    const params=new URLSearchParams(location.search),preview=params.get('prueba')==='1';
+    const simulatedDay=preview&&/^(?:[0-9]|1[0-9]|2[0-4])$/.test(params.get('dia')||'')?Number(params.get('dia')):null;
     const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
-    const available=preview?24:parts.year>2026?24:parts.year<2026?0:parts.month>12?24:parts.month<12?0:Math.min(parts.day,24);
+    const madridDate=()=>new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Madrid',year:'numeric',month:'numeric',day:'numeric'}).format(new Date());
+    if(!preview){const loadedDate=madridDate();const refreshForNewDay=()=>{if(madridDate()!==loadedDate)location.reload()};setInterval(refreshForNewDay,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshForNewDay()})}
+    const available=preview?(simulatedDay??24):parts.year>2026?24:parts.year<2026?0:parts.month>12?24:parts.month<12?0:Math.min(parts.day,24);
     const opened=new Set(JSON.parse(localStorage.getItem('alba-opened-2026')||'[]'));
-    status.textContent=preview?'Vista de prueba: abre cualquier puerta para ver la sorpresa':available===0?'La primera puerta se abre el 1 de diciembre':available===24?'¡Ya puedes abrir las 24 puertas!':`Hoy puedes abrir hasta la puerta ${available}`;
-    if(preview) document.querySelector('.note').textContent='Esta es una vista de prueba. En el enlace normal, cada puerta se desbloquea en su día según la hora de España.';
+    status.textContent=preview?(simulatedDay===null?'Vista de prueba: abre cualquier puerta para ver la sorpresa':`Simulación del ${simulatedDay} de diciembre: puertas 1 a ${simulatedDay} disponibles`):available===0?'La primera puerta se abre el 1 de diciembre':available===24?'¡Ya puedes abrir las 24 puertas!':`Hoy puedes abrir hasta la puerta ${available}`;
+    if(preview){document.querySelector('#previewDays').hidden=false;document.querySelectorAll('#previewDays a').forEach(link=>{if(link.getAttribute('href')===(simulatedDay===null?'?prueba=1':`?prueba=1&dia=${simulatedDay}`))link.setAttribute('aria-current','page')});document.querySelector('.note').textContent='Esto es una simulación. El enlace normal utiliza la fecha real de España para desbloquear una puerta cada día.'}
     function show(day){document.querySelector('#cardDate').textContent=`PUERTA ${day} · ${day} de diciembre`;document.querySelector('#cardTitle').textContent=day===24?'Para ti, Alba':`${day} de diciembre`;document.querySelector('#cardMessage').textContent=messages[day-1];document.querySelector('#coupon').hidden=day!==1;const frame=document.querySelector('#photoFrame'),photo=document.querySelector('#cardPhoto');frame.hidden=!photos[day];if(photos[day])photo.src='photos/'+photos[day];else photo.removeAttribute('src');const song=document.querySelector('#songGift');song.hidden=!songs[day];if(songs[day]){document.querySelector('#songTitle').textContent='🎵 '+songs[day].title;document.querySelector('#songLink').href='https://www.youtube.com/watch?v='+songs[day].id;document.querySelector('#songFrame').src='https://www.youtube-nocookie.com/embed/'+songs[day].id+'?rel=0'}dialog.showModal();}
     const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const musicDialog=document.querySelector('#musicDialog'),musicFrame=document.querySelector('#musicFrame');
